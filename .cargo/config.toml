@@ -1,0 +1,18 @@
+# Menentukan target prosesor
+[build]
+target = "thumbv7m-none-eabi"
+
+# Otomatis load program ke STM32F103C8 ketika menjalankan perintah "cargo run"
+[target.thumbv7m-none-eabi]
+runner = ["probe-rs", "run", "--chip", "STM32F103C8Tx", "--log-format=oneline"]
+
+rustflags = [
+    "-C",
+    "linker=flip-link",   # Menggunakan linker flip-link untuk menghindari undefined behavior ketik stackoverflow
+    "-C",
+    "link-arg=-Tlink.x",  # Memberitahu linker untuk menggunakan Tlink.x yang disediakan oleh crate "coretex-m-rt"
+    "-C",
+    "link-arg=-Tdefmt.x", # Menggunakan Instruksi linker khusus yang dibutuhkan oleh crate "defmt"
+    "-C",
+    "link-arg=--nmagic",  # Menonaktifkan Page Alignment untuk menghemat memory flash
+]

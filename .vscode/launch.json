@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Rust Debug (probe-rs)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "./target/thumbv7m-none-eabi/debug/continous-poll", // Sesuaikan nama binary Anda
+            "servertype": "stlink",
+            "toolchainPrefix": "arm-none-eabi",
+            "preLaunchTask": "cargo build", // Memastikan build sebelum flash
+            "runToEntryPoint": "main",
+            "svdFile": "${workspaceFolder}/STM32F103.svd" // Opsional: Untuk melihat register secara rapi
+        }
+    ]
+}
